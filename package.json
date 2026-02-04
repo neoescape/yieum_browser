@@ -1,0 +1,27 @@
+{
+  "name": "yieum-browser",
+  "version": "1.0.0",
+  "description": "Lightweight cross-platform web browser with dark theme",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "tsc && tsc -p src/renderer/tsconfig.json && node scripts/fix-imports.js",
+    "build:main": "tsc",
+    "build:renderer": "tsc -p src/renderer/tsconfig.json && node scripts/fix-imports.js",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux",
+    "build:all": "npm run build && electron-builder --win --mac --linux",
+    "clean": "rm -rf dist src/renderer/*.js src/renderer/components/*.js"
+  },
+  "keywords": ["browser", "electron", "cross-platform"],
+  "author": "Yieum",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {}
+}

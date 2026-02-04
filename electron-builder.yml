@@ -1,0 +1,35 @@
+appId: com.yieum.browser
+productName: Yieum Browser
+directories:
+  output: release
+  buildResources: assets
+
+files:
+  - dist/**/*
+  - src/renderer/**/*
+  - assets/**/*
+  - package.json
+
+mac:
+  category: public.app-category.productivity
+  target:
+    - dmg
+    - zip
+  icon: assets/icon.png
+
+win:
+  target:
+    - nsis
+    - portable
+  icon: assets/icon.png
+
+linux:
+  target:
+    - AppImage
+    - deb
+  icon: assets/icon.png
+  category: Network
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

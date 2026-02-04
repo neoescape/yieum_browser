@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:;">
+  <title>Yieum Browser</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Hover trigger zone for auto-hide toolbar -->
+  <div id="hover-trigger"></div>
+
+  <div id="app">
+    <!-- Window Controls (Windows only) -->
+    <div id="window-controls">
+      <button id="btn-minimize" class="control-btn" title="Minimize">─</button>
+      <button id="btn-maximize" class="control-btn" title="Maximize">□</button>
+      <button id="btn-close" class="control-btn close" title="Close">✕</button>
+    </div>
+
+    <!-- Toolbar: Address Bar + Tabs in one row -->
+    <div id="toolbar">
+      <div id="nav-buttons">
+        <button id="btn-back" class="nav-btn" title="Back">◀</button>
+        <button id="btn-forward" class="nav-btn" title="Forward">▶</button>
+        <button id="btn-reload" class="nav-btn" title="Reload">↻</button>
+      </div>
+      <input type="text" id="url-input" placeholder="Enter URL or search" spellcheck="false">
+      <button id="btn-password" class="nav-btn" title="Password Manager">🔒</button>
+      <div id="tabs"></div>
+      <button id="btn-new-tab" class="nav-btn" title="New Tab">+</button>
+    </div>
+
+    <!-- Password Dialog -->
+    <div id="password-dialog" class="dialog hidden">
+      <div class="dialog-content">
+        <div class="dialog-header">
+          <h3 id="password-dialog-title">Password Manager</h3>
+          <button id="password-dialog-close" class="dialog-close">✕</button>
+        </div>
+        <div id="password-dialog-body">
+          <!-- Content will be dynamically inserted -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Password Autofill Popup -->
+    <div id="password-autofill" class="hidden">
+      <div class="autofill-header">Saved passwords</div>
+      <div id="autofill-list"></div>
+    </div>
+
+    <!-- Webview Container -->
+    <div id="webview-container">
+      <div id="welcome-hint">
+        <p>Loading...</p>
+      </div>
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" class="hidden">
+        <div class="loading-spinner"></div>
+        <p>Loading...</p>
+      </div>
+    </div>
+
+    <!-- Memory Monitor (for low-spec mode) -->
+    <div id="memory-monitor" class="hidden">
+      <span id="memory-usage">0 MB</span>
+    </div>
+  </div>
+
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>
